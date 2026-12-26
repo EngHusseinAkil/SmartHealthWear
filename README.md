@@ -18,7 +18,7 @@ Built as a university team project at Beirut Arab University.
 
 ```mermaid
 flowchart LR
-  Watch["Watch app (Wear OS)<br/>sensors, fall and inactivity checks"] --> Phone["Phone app (Android, Kotlin)<br/>dashboard and alerts"]
+  Watch["Watch app (Wear OS)<br/>sensors, fall detection"] --> Phone["Phone app (Android, Kotlin)<br/>dashboard and alerts"]
   Phone --> DB["Firebase<br/>sign-in and per-user data"]
   Phone --> SMS["Emergency contacts<br/>SMS alert"]
   Phone --> Report["Health report<br/>written with Gemini"]
@@ -27,7 +27,7 @@ flowchart LR
 | Module | Planned responsibilities |
 |---|---|
 | `wear` | Read sensors, detect falls, show an emergency screen, sync with the phone |
-| `app` | Dashboard, reports, emergency contacts, consent and settings, watch data simulator |
+| `app` | Dashboard, inactivity detection, reports, emergency contacts, consent and settings, watch data simulator |
 | Firebase | Authentication and Firestore storage |
 
 ## What is in this repository
