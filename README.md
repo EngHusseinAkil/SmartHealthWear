@@ -13,6 +13,7 @@ Built as a university team project at Beirut Arab University.
 - **Hussein Nabil Akil**
 - **Jad Mrad**
 - **Ahmad Qasem**
+- **Mohamed Fakih**
 
 ## How it is designed
 
