@@ -1,42 +1,53 @@
 # SmartHealthWear
 
-An academic team-project direction for Android/Wear OS health monitoring and phone integration. This public repository currently contains **partial configuration and documentation**, rather than a buildable application.
+An Android and Wear OS health monitoring project: a smartwatch reads sensor data, and a phone app shows it,
+stores it and reacts to possible emergencies.
 
-## What can be inspected here
+Built as a university team project at Beirut Arab University.
 
-- Root Android/Gradle configuration declares Kotlin, Firebase plugins, and `app` / `wear` modules.
-- Firestore rules restrict user paths by authenticated UID; their deployed behavior has not been verified.
-- Development scripts and historical setup notes refer to health-monitoring components.
+> **Status:** the application source code is not in this repository yet. What you can read here is the project
+> configuration and the database access rules. The code will be added after the team has reviewed it.
 
-**Missing from this repository:** `app/`, `wear/`, application source, manifests/resources, Gradle wrapper, executable tests, and a demonstrated build. References in documentation/logs are not evidence that a feature is implemented.
+## Team
 
-## Intended system
+- **Hussein Nabil Akil**
+- **Jad Mrad**
+- **Ahmad Qasem**
+
+## How it is designed
 
 ```mermaid
 flowchart LR
-  Watch[Wear OS app — source missing] --> Phone[Android app — source missing]
-  Phone --> Sync[Firebase integration — intended]
-  Phone --> Alerts[Emergency notifications — intended]
-  Phone --> Reports[AI-assisted reports — intended]
+  Watch["Watch app (Wear OS)<br/>sensors, fall and inactivity checks"] --> Phone["Phone app (Android, Kotlin)<br/>dashboard and alerts"]
+  Phone --> DB["Firebase<br/>sign-in and per-user data"]
+  Phone --> SMS["Emergency contacts<br/>SMS alert"]
+  Phone --> Report["Health report<br/>written with Gemini"]
 ```
 
-This diagram describes the intended architecture, not demonstrated runtime behavior.
+| Module | Planned responsibilities |
+|---|---|
+| `wear` | Read sensors, detect falls, show an emergency screen, sync with the phone |
+| `app` | Dashboard, reports, emergency contacts, consent and settings, watch data simulator |
+| Firebase | Authentication and Firestore storage |
 
-## Build and setup status
+## What is in this repository
 
-The root `settings.gradle` includes `:app` and `:wear`, which are absent. No installation/run/test command can be verified from the current public tree. See [setup status](SETUP_GUIDE.md). Restore the complete, rights-cleared team source before adding normal build instructions or CI.
+| File | What it shows |
+|---|---|
+| [`firestore.rules`](firestore.rules) | Everything is denied by default. A signed-in user can read and write only their own readings, reports, contacts and emergency events. |
+| [`settings.gradle`](settings.gradle) | The two modules (`app`, `wear`) and the dependency repositories |
+| [`build.gradle`](build.gradle) | Android Gradle Plugin 8.2.2, Kotlin 1.9.22 and Firebase plugins |
 
-## Team contribution and rights
+The project can't be built from this repository until the two modules are added.
 
-Hussein Nabil Akil is the repository owner. The visible commits are an initial commit and a file upload; they do not establish who implemented specific application features. A [public project announcement by Jad Mrad](https://www.linkedin.com/feed/update/urn:li:activity:7458759846935494656/) credits Hussein Nabil Akil, Mohamed Fakih, and Ahmad Qasem as teammates. The project is collaborative; individual module responsibilities still need confirmation from source and project records. No individual implementation credit is inferred from a bulk upload.
+## Limits
 
-## Limitations and next work
+- This is a student project, not a medical device. Don't use it for medical decisions or emergencies.
+- It has not been clinically tested, and this repository does not show test results yet.
 
-No clinical validation, medical reliability, standards certification/compliance, working emergency delivery, real-device monitoring, or deployed Firebase protection is demonstrated by this repository.
+## Next steps
 
-1. Recover complete source, wrapper, and tests with appropriate publication rights.
-2. Credit teammates and document implemented versus planned features.
-3. Verify build and simulator/device behavior, then add synthetic-data screenshots.
-4. Review permissions, backup/data handling, Firebase rules, and external AI transmission before a public demo.
-
-Health features are educational; do not rely on this repository for medical decisions or emergency services.
+- [ ] Add the reviewed source code of both modules
+- [ ] Add screenshots with made-up health data
+- [ ] Add unit tests for fall and inactivity detection
+- [ ] Build automatically with GitHub Actions
